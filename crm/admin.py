@@ -1,0 +1,22 @@
+from django.contrib import admin
+from . import models
+
+admin.site.register(models.Employee)
+admin.site.register(models.LeadStatus)
+admin.site.register(models.OrderStatus)
+admin.site.register(models.ActivityType)
+admin.site.register(models.Contractor)
+admin.site.register(models.ContactPerson)
+admin.site.register(models.Lead)
+admin.site.register(models.SalesOpportunity)
+admin.site.register(models.Product)
+admin.site.register(models.PriceList)
+admin.site.register(models.Offer)
+admin.site.register(models.OfferItem)
+admin.site.register(models.SalesOrder)
+admin.site.register(models.SalesOrderItem)
+admin.site.register(models.Payment)
+admin.site.register(models.Activity)
+admin.site.register(models.LeadStatusHistory)
+admin.site.register(models.OfferRevisionHistory)
+admin.site.register(models.AuditLog)

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+  <section class="card">
+    <div class="page-header">
+      <h2>Produkty</h2>
+      {% if can_edit_data %}
+        <a class="btn btn-primary" href="/products/new/">Nowy produkt</a>
+      {% endif %}
+    </div>
+    <div class="toolbar">
+      <form method="get">
+        <input class="input" type="text" name="q" value="{{ search }}" placeholder="Szukaj po nazwie produktu">
+        <button class="btn btn-secondary" type="submit">Szukaj</button>
+      </form>
+    </div>
+    <table class="table">
+      <thead><tr><th>SKU</th><th>Nazwa</th><th>Jednostka</th><th>Aktualna cena</th><th>Status</th></tr></thead>
+      <tbody>
+      {% for obj in object_list %}
+        <tr>
+          <td>{{ obj.sku }}</td>
+          <td>{{ obj.name }}</td>
+          <td>{{ obj.unit }}</td>
+          <td>{% if obj.current_price %}{{ obj.current_price.price_net }}{% else %}-{% endif %}</td>
+          <td>{% if obj.is_active %}Aktywny{% else %}Nieaktywny{% endif %}</td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="5" class="muted">Brak danych</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </section>
+{% endblock %}

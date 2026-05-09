@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  {% load static %}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CRM-Base</title>
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-brand">CRM-Base</div>
+      <div class="sidebar-subtitle">Sales & Operations</div>
+      <nav class="sidebar-nav">
+        <a class="{% if request.path == '/' %}active{% endif %}" href="/">Dashboard</a>
+        <a class="{% if '/contractors/' in request.path %}active{% endif %}" href="/contractors/">Kontrahenci</a>
+        <a class="{% if '/contacts/' in request.path %}active{% endif %}" href="/contacts/">Kontakty</a>
+        <a class="{% if '/activities/' in request.path %}active{% endif %}" href="/activities/">Aktywnosci</a>
+        <a class="{% if '/products/' in request.path %}active{% endif %}" href="/products/">Produkty</a>
+        <a class="{% if '/prices/' in request.path %}active{% endif %}" href="/prices/">Cennik</a>
+        <a class="{% if '/leads/' in request.path %}active{% endif %}" href="/leads/">Leady</a>
+        <a class="{% if '/offers/' in request.path %}active{% endif %}" href="/offers/">Oferty</a>
+        <a class="{% if '/orders/' in request.path %}active{% endif %}" href="/orders/">Zamowienia</a>
+        <a class="{% if '/payments/' in request.path %}active{% endif %}" href="/payments/">Platnosci</a>
+      </nav>
+    </aside>
+
+    <main class="workspace">
+      <header class="workspace-header card">
+        <div>
+          <h1>Panel CRM</h1>
+          <p class="muted">Zarzadzanie sprzedaza, relacjami i rozliczeniami.</p>
+        </div>
+      </header>
+
+      {% if messages %}
+        <div class="messages">
+          {% for message in messages %}
+            <div class="message {{ message.tags }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      <div class="content-stack">
+        {% block content %}{% endblock %}
+      </div>
+    </main>
+  </div>
+</body>
+</html>

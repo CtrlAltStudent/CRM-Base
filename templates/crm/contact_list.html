@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+  <section class="card">
+    <div class="page-header">
+      <h2>Osoby kontaktowe</h2>
+      {% if can_edit_data %}
+        <a class="btn btn-primary" href="/contacts/new/">Nowy kontakt</a>
+      {% endif %}
+    </div>
+    <div class="toolbar">
+      <form method="get">
+        <input class="input" type="text" name="q" value="{{ search }}" placeholder="Szukaj po imieniu i nazwisku">
+        <button class="btn btn-secondary" type="submit">Szukaj</button>
+      </form>
+    </div>
+    <table class="table">
+      <thead><tr><th>Imie i nazwisko</th><th>Kontrahent</th><th>Email</th><th>Telefon</th><th>Akcje</th></tr></thead>
+      <tbody>
+      {% for obj in object_list %}
+        <tr>
+          <td>{{ obj.full_name }}</td>
+          <td>{{ obj.contractor.name }}</td>
+          <td>{{ obj.email }}</td>
+          <td>{{ obj.phone }}</td>
+          <td>{% if can_edit_data %}<a class="btn btn-secondary" href="/contacts/{{ obj.id }}/edit/">Edytuj</a>{% endif %}</td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="5" class="muted">Brak danych</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </section>
+{% endblock %}

@@ -1,0 +1,253 @@
+CRM-Base - Instrukcja realizacji projektu
+Wersja: 1.0
+Data przygotowania: 2026-04-25
+
+========================================
+1) DANE PROJEKTU
+========================================
+Nazwa projektu:
+CRM-Base
+
+Temat:
+System CRM dla firmy handlowo-dystrybucyjnej.
+
+Zespol:
+- Michal Skawski
+- Hubert Lukowski
+
+Cel projektu:
+Zaprojektowanie i realizacja systemu CRM z naciskiem na baze danych
+(model relacyjny, integralnosc, historia zmian, bezpieczenstwo, wydajnosc),
+z wykorzystaniem Django ORM oraz elementow implementowanych bezposrednio w DB.
+
+========================================
+2) WYMAGANIA FORMALNE (OD PROWADZACEGO)
+========================================
+Deklaracja projektu to osobny dokument zawierajacy:
+1. Tytul
+2. Lista osob
+3. Opis merytoryczny projektu
+4. Sposob realizacji ORM / Bazy danych
+
+Wariant ORM:
+- podstawowy interfejs uzytkownika,
+- przyklady realizowane bezposrednio w bazie: min. 1 procedura, 1 funkcja, 1 wyzwalacz,
+- liczba encji na osobe ~ 7,
+- maksymalnie 3 encje slownikowe.
+
+Wariant Baza danych:
+- prosty interfejs uzytkownika,
+- liczba encji na osobe ~ 7 (max 3 slownikowe),
+- liczba funkcji/procedur/wyzwalaczy: 2 na osobe dla kazdego elementu.
+
+Przyjety wariant:
+ORM (Django + PostgreSQL) z mocnym naciskiem na czesc bazodanowa.
+
+========================================
+3) ZAKRES ANALIZY BIZNESOWEJ (MUSI BYC)
+========================================
+Analiza ma uwzgledniac:
+1. Zakres merytoryczny
+2. Elementy slownikowe
+3. Historie zmian i sposob przechowywania historii (technicznie)
+4. Rozmiar poczatkowy i przyrost bazy
+5. Bezpieczenstwo i ochrone danych wrazliwych
+6. Modelowanie danych
+7. Wymagania funkcjonalne i niefunkcjonalne
+8. Szczegolowe wymagania klienta
+9. Dokumentacje wynikowa:
+   - lista encji,
+   - rozmiar + przyrost,
+   - tabele o najwiekszym obciazeniu,
+   - mechanizmy historii zmian,
+   - role i uprawnienia,
+   - dodatkowe zabezpieczenia danych wrazliwych,
+   - planowane widoki/triggery/funkcje/procedury,
+   - potencjalne trudnosci.
+
+========================================
+4) UZGODNIONY ZAKRES CRM-Base
+========================================
+Funkcjonalnosci glowne:
+- kontrahenci i osoby kontaktowe,
+- leady i szanse sprzedazy,
+- oferty i ich rewizje,
+- zamowienia i pozycje zamowien,
+- platnosci i naleznosci,
+- aktywnosci handlowcow (telefon, spotkanie, e-mail, zadania),
+- raportowanie operacyjne (lejek sprzedazy, zaleglosci, efektywnosc).
+
+Elementy slownikowe (max 3):
+- lead_status
+- order_status
+- activity_type
+
+========================================
+5) MODEL DANYCH - LISTA ENCJI
+========================================
+Encje glowne (14):
+1. user_account
+2. employee
+3. contractor
+4. contact_person
+5. lead
+6. sales_opportunity
+7. activity
+8. product
+9. price_list
+10. offer
+11. offer_item
+12. sales_order
+13. sales_order_item
+14. payment
+
+Encje slownikowe (3):
+15. lead_status
+16. order_status
+17. activity_type
+
+Encje historii/audytu:
+18. lead_status_history
+19. offer_revision_history
+20. audit_log
+
+Uwaga o skali:
+- Wymog ~7 encji/osoba jest spelniony dla 14 encji glownych.
+- Encje historii/audytu i slowniki uzupelniaja model.
+
+========================================
+6) HISTORIA ZMIAN (TECHNICZNIE)
+========================================
+Podejscie:
+- historia statusow leadow/szans: lead_status_history,
+- historia zmian ofert: offer_revision_history,
+- centralny audyt operacji krytycznych: audit_log.
+
+Mechanizm:
+- triggery AFTER UPDATE/INSERT/DELETE na tabelach krytycznych,
+- pola techniczne: created_at, updated_at, created_by, updated_by,
+- retencja danych historycznych i audytowych min. 5 lat,
+- mozliwosc archiwizacji starszych rekordow.
+
+========================================
+7) ROZMIAR BAZY I PRZYROST (ZALECENIA)
+========================================
+Zalozenia:
+- firma srednia, 25 handlowcow.
+
+Przyrost (miesiecznie):
+- kontrahenci: +300
+- kontakty: +800
+- leady: +4000
+- aktywnosci: +60000
+- oferty: +7000
+- zamowienia: +5000
+- pozycje zamowien: +20000
+- audyt log: +120000
+
+Szacunek:
+- start: ok. 2-3 GB
+- po 12 miesiacach: ok. 35-55 GB
+
+Tabele najbardziej obciazone:
+- activity
+- sales_order
+- sales_order_item
+- lead / sales_opportunity
+- audit_log
+- offer / offer_item
+
+========================================
+8) BEZPIECZENSTWO
+========================================
+- role i uprawnienia zgodnie z least privilege,
+- ograniczenia dostepu do danych klientów wg opiekuna/regionu,
+- TLS dla polaczen i szyfrowane backupy,
+- hasla tylko jako hash (Argon2/Bcrypt),
+- maskowanie danych kontaktowych dla ról o nizszych uprawnieniach,
+- audyt dostepu i zmian na danych wrazliwych.
+
+Role uzytkownikow:
+- Sales Rep
+- Sales Manager
+- Back Office
+- Finance
+- Admin
+
+========================================
+9) ELEMENTY BAZODANOWE (MUST HAVE)
+========================================
+Widoki:
+- vw_customer_360
+- vw_overdue_payments
+- vw_sales_funnel
+
+Triggery:
+- trg_lead_status_history
+- trg_offer_revision_history
+- trg_audit_log_crm
+
+Funkcje:
+- fn_calculate_customer_value(contractor_id)
+- fn_sales_rep_conversion_rate(employee_id, period_from, period_to)
+
+Procedury:
+- sp_convert_lead_to_opportunity(lead_id, employee_id)
+- sp_create_sales_order_from_offer(offer_id)
+
+Minimum do zaliczenia w wariancie ORM:
+- co najmniej 1 procedura, 1 funkcja, 1 trigger.
+
+========================================
+10) PODZIAL ZADAN (WIECEJ DLA MICHALA)
+========================================
+Michal Skawski (wiekszy zakres):
+- encje: contractor, contact_person, lead, sales_opportunity, offer, offer_item,
+  lead_status_history, offer_revision_history
+- DB: trg_lead_status_history, trg_offer_revision_history,
+  sp_convert_lead_to_opportunity, fn_sales_rep_conversion_rate
+- ORM/UI: modul CRM, modul ofert, dashboard lejka sprzedazy
+
+Hubert Lukowski:
+- encje: sales_order, sales_order_item, payment, activity, product, price_list
+- DB: trg_audit_log_crm, sp_create_sales_order_from_offer, fn_calculate_customer_value
+- ORM/UI: modul zamowien i platnosci, aktywnosci handlowcow, raport naleznosci
+
+Wspolnie:
+- user_account, employee, slowniki,
+- integracja modulow, testy, dokumentacja koncowa.
+
+========================================
+11) KOLEJNOSC REALIZACJI
+========================================
+Etap 1 - formalnosci:
+1. Oddac deklaracje projektu (osobny plik, 4 punkty).
+2. Uzgodnic i oddac analize biznesowa.
+
+Etap 2 - projekt bazy:
+1. ERD i relacje PK/FK.
+2. Ograniczenia (NOT NULL, UNIQUE, CHECK).
+3. Indeksy pod glowne zapytania.
+
+Etap 3 - implementacja:
+1. Django models + migracje.
+2. Widoki/formularze (podstawowy interfejs).
+3. Funkcje/procedury/triggery w PostgreSQL.
+4. Widoki raportowe.
+
+Etap 4 - testy i oddanie:
+1. Test scenariuszy biznesowych.
+2. Test historii zmian i audytu.
+3. Test uprawnien.
+4. Sprawdzenie wydajnosci zapytan kluczowych.
+5. Dokumentacja koncowa.
+
+========================================
+12) INFORMACJA DLA KOLEJNEJ SESJI Z AI
+========================================
+Przy kolejnym otwarciu projektu popros asistenta:
+"Przeczytaj plik CRM-Base_INSTRUKCJA_PROJEKTU.txt i kontynuuj projekt CRM-Base
+zgodnie z tym planem."
+
+To jest glowny plik kontekstowy projektu.
+

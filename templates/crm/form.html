@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+  <section class="card">
+    <div class="page-header">
+      <h2>{{ page_title|default:"Formularz" }}</h2>
+    </div>
+    <form method="post" class="form-grid">
+      {% csrf_token %}
+      {% for field in form %}
+        <div class="form-field">
+          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }}
+          {% if field.errors %}
+            <div class="muted">{{ field.errors|striptags }}</div>
+          {% endif %}
+        </div>
+      {% endfor %}
+      <div>
+        <button type="submit" class="btn btn-primary">Zapisz</button>
+      </div>
+    </form>
+  </section>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+  <section class="card">
+    <div class="page-header">
+      <h2>Aktywnosci handlowcow</h2>
+      {% if can_edit_data %}
+        <a class="btn btn-primary" href="/activities/new/">Nowa aktywnosc</a>
+      {% endif %}
+    </div>
+    <div class="toolbar">
+      <form method="get">
+        <select class="select" name="owner">
+          <option value="">Wszyscy handlowcy</option>
+          {% for owner in owners %}
+            <option value="{{ owner.id }}" {% if request.GET.owner == owner.id|stringformat:"s" %}selected{% endif %}>{{ owner.user.username }}</option>
+          {% endfor %}
+        </select>
+        <select class="select" name="contractor">
+          <option value="">Wszyscy kontrahenci</option>
+          {% for contractor in contractors %}
+            <option value="{{ contractor.id }}" {% if request.GET.contractor == contractor.id|stringformat:"s" %}selected{% endif %}>{{ contractor.name }}</option>
+          {% endfor %}
+        </select>
+        <input class="input" type="date" name="from" value="{{ request.GET.from }}">
+        <input class="input" type="date" name="to" value="{{ request.GET.to }}">
+        <button class="btn btn-secondary" type="submit">Filtruj</button>
+      </form>
+    </div>
+    <table class="table">
+      <thead><tr><th>Data</th><th>Handlowiec</th><th>Kontrahent</th><th>Typ</th><th>Notatka</th></tr></thead>
+      <tbody>
+      {% for obj in object_list %}
+        <tr>
+          <td>{{ obj.happened_at }}</td>
+          <td>{{ obj.owner.user.username }}</td>
+          <td>{{ obj.contractor.name }}</td>
+          <td>{{ obj.activity_type.label }}</td>
+          <td>{{ obj.notes|default:"-" }}</td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="5" class="muted">Brak danych</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </section>
+{% endblock %}

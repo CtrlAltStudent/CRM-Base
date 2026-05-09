@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+  <section class="card">
+    <div class="page-header">
+      <h2>Zamowienia</h2>
+      {% if can_edit_data %}
+        <a class="btn btn-primary" href="/orders/new/">Nowe zamowienie</a>
+      {% endif %}
+    </div>
+    <div class="toolbar">
+      <form method="get">
+        <input class="input" type="text" name="q" value="{{ search }}" placeholder="Szukaj po numerze zamowienia">
+        <button class="btn btn-secondary" type="submit">Szukaj</button>
+      </form>
+    </div>
+    <table class="table">
+      <thead>
+        <tr><th>Numer</th><th>Kontrahent</th><th>Status</th><th>Data</th></tr>
+      </thead>
+      <tbody>
+        {% for obj in object_list %}
+          <tr>
+            <td>{{ obj.number }}</td>
+            <td>{{ obj.contractor.name }}</td>
+            <td>{{ obj.status.label }}</td>
+            <td>{{ obj.ordered_at }}</td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="4" class="muted">Brak danych</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+{% endblock %}

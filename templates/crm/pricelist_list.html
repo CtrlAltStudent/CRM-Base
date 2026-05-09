@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+  <section class="card">
+    <div class="page-header">
+      <h2>Cennik</h2>
+      {% if can_edit_data %}
+        <a class="btn btn-primary" href="/prices/new/">Nowa pozycja cennika</a>
+      {% endif %}
+    </div>
+    <div class="toolbar">
+      <form method="get">
+        <select class="select" name="product">
+          <option value="">Wszystkie produkty</option>
+          {% for product in products %}
+            <option value="{{ product.id }}" {% if selected_product == product.id|stringformat:"s" %}selected{% endif %}>{{ product.name }}</option>
+          {% endfor %}
+        </select>
+        <button class="btn btn-secondary" type="submit">Filtruj</button>
+      </form>
+    </div>
+    <table class="table">
+      <thead><tr><th>Produkt</th><th>Cena netto</th><th>Wazny od</th><th>Wazny do</th></tr></thead>
+      <tbody>
+      {% for obj in object_list %}
+        <tr>
+          <td>{{ obj.product.name }}</td>
+          <td>{{ obj.price_net }}</td>
+          <td>{{ obj.valid_from }}</td>
+          <td>{{ obj.valid_to|default:"bezterminowo" }}</td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="4" class="muted">Brak danych</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </section>
+{% endblock %}

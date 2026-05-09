@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block content %}
+  <section class="kpi-grid">
+    <div class="kpi-item"><div class="label">Kontrahenci</div><div class="value">{{ kpi.contractors }}</div></div>
+    <div class="kpi-item"><div class="label">Leady</div><div class="value">{{ kpi.leads }}</div></div>
+    <div class="kpi-item"><div class="label">Oferty</div><div class="value">{{ kpi.offers }}</div></div>
+    <div class="kpi-item"><div class="label">Zamowienia</div><div class="value">{{ kpi.orders }}</div></div>
+    <div class="kpi-item"><div class="label">Szanse</div><div class="value">{{ kpi.opportunities }}</div></div>
+    <div class="kpi-item"><div class="label">Aktywnosci 30 dni</div><div class="value">{{ kpi.activities_month }}</div></div>
+  </section>
+
+  <section class="card">
+    <h2>Lejek sprzedazy</h2>
+    <table class="table">
+      <thead><tr><th>Status</th><th>Liczba</th><th>Wartosc</th></tr></thead>
+      <tbody>
+        {% for code, label, count, total in sales_funnel %}
+          <tr><td>{{ label }}</td><td>{{ count }}</td><td>{{ total|default_if_none:"0.00" }}</td></tr>
+        {% empty %}
+          <tr><td colspan="3" class="muted">Brak danych</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>Zalegle platnosci</h2>
+    <table class="table">
+      <thead><tr><th>ID</th><th>Zamowienie</th><th>Kontrahent</th><th>Kwota</th><th>Termin</th></tr></thead>
+      <tbody>
+        {% for payment_id, order_number, contractor_name, amount, due_date in overdue %}
+          <tr><td>{{ payment_id }}</td><td>{{ order_number }}</td><td>{{ contractor_name }}</td><td>{{ amount }}</td><td>{{ due_date }}</td></tr>
+        {% empty %}
+          <tr><td colspan="5" class="muted">Brak zaleglych platnosci</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>Aktywnosci handlowcow</h2>
+    <table class="table">
+      <thead><tr><th>Handlowiec</th><th>Liczba aktywnosci</th></tr></thead>
+      <tbody>
+        {% for row in activity_stats %}
+          <tr><td>{{ row.owner__user__username }}</td><td>{{ row.total }}</td></tr>
+        {% empty %}
+          <tr><td colspan="2" class="muted">Brak danych</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+{% endblock %}

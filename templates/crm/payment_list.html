@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+  <section class="card">
+    <div class="page-header">
+      <h2>Platnosci</h2>
+      {% if can_edit_data %}
+        <a class="btn btn-primary" href="/payments/new/">Nowa platnosc</a>
+      {% endif %}
+    </div>
+    <div class="toolbar">
+      <form method="get">
+        <select class="select" name="status">
+          <option value="">Wszystkie</option>
+          <option value="overdue" {% if status_filter == "overdue" %}selected{% endif %}>Tylko zalegle</option>
+        </select>
+        <button class="btn btn-secondary" type="submit">Filtruj</button>
+      </form>
+    </div>
+    <table class="table">
+      <thead>
+        <tr><th>Zamowienie</th><th>Kwota</th><th>Termin</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        {% for obj in object_list %}
+          <tr>
+            <td>{{ obj.sales_order.number }}</td>
+            <td>{{ obj.amount }}</td>
+            <td>{{ obj.due_date }}</td>
+            <td>{% if obj.paid_at %}Oplacona{% else %}Nieoplacona{% endif %}</td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="4" class="muted">Brak danych</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+{% endblock %}
