@@ -26,7 +26,7 @@
             <td>{{ obj.owner.user.username }}</td>
             <td>
               {% if can_edit_data %}
-                <a class="btn btn-secondary" href="/leads/{{ obj.id }}/convert/?employee_id=1">Konwertuj</a>
+                <a class="btn btn-secondary" href="/leads/{{ obj.id }}/convert/?employee_id={{ obj.owner_id }}">Konwertuj</a>
               {% endif %}
             </td>
           </tr>

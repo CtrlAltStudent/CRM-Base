@@ -1,7 +1,7 @@
 from datetime import date, datetime, timedelta
 from decimal import Decimal
 
-from django.contrib.auth.models import User
+from django.contrib.auth.models import Group, User
 from django.core.management.base import BaseCommand
 from django.db import transaction
 from django.utils import timezone
@@ -118,12 +118,15 @@ class Command(BaseCommand):
         ]
         employees = {}
         for username, role, region in users_data:
-            user, created = User.objects.get_or_create(username=username, defaults={"email": f"{username}@chemtrade.pl"})
-            if created:
-                user.set_password("DemoPass123!")
-                user.first_name = username.split("_")[0].title()
-                user.last_name = username.split("_")[-1].title()
-                user.save()
+            user, _ = User.objects.get_or_create(username=username, defaults={"email": f"{username}@chemtrade.pl"})
+            user.set_password("DemoPass123!")
+            user.first_name = username.split("_")[0].title()
+            user.last_name = username.split("_")[-1].title()
+            user.is_staff = role == "Admin"
+            user.is_superuser = role == "Admin"
+            user.save()
+            group, _ = Group.objects.get_or_create(name=role)
+            user.groups.set([group])
             employee, _ = Employee.objects.update_or_create(
                 user=user,
                 defaults={"role": role, "region": region, "is_active": True},

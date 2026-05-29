@@ -26,6 +26,9 @@
 - Testy jednostkowe, integracyjne i scenariusze E2E.
 
 ## 6. Demo scenariusza biznesowego (4-6 min)
+
+**Przed demo:** zaloguj się jako `manager_north` / `DemoPass123!` (http://127.0.0.1:8000/login/).
+
 1. Dodanie kontrahenta i osoby kontaktowej.
 2. Rejestracja aktywności handlowca.
 3. Dodanie produktu i pozycji cennika.

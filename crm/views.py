@@ -40,7 +40,12 @@ def _user_role(request):
     if not request.user.is_authenticated:
         return "Guest"
     first_group = request.user.groups.order_by("name").values_list("name", flat=True).first()
-    return first_group or "Admin"
+    if first_group:
+        return first_group
+    try:
+        return request.user.employee.role
+    except Employee.DoesNotExist:
+        return "Admin"
 
 
 def _can_edit_data(request):

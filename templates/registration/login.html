@@ -1,0 +1,31 @@
+{% load static %}
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Logowanie — CRM-Base</title>
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+</head>
+<body>
+  <div class="login-shell">
+    <section class="card login-card">
+      <h1>CRM-Base</h1>
+      <p class="muted">Zaloguj sie kontem demo (haslo: <strong>DemoPass123!</strong>)</p>
+      {% if form.errors %}
+        <div class="message error">Nieprawidlowy login lub haslo.</div>
+      {% endif %}
+      <form method="post">
+        {% csrf_token %}
+        <label class="field-label" for="id_username">Uzytkownik</label>
+        <input class="input" id="id_username" name="username" type="text" required autofocus placeholder="manager_north">
+        <label class="field-label" for="id_password">Haslo</label>
+        <input class="input" id="id_password" name="password" type="password" required>
+        <button class="btn btn-primary" type="submit">Zaloguj</button>
+      </form>
+      <p class="muted login-hint">Konta demo: <code>manager_north</code>, <code>rep_north_1</code>, <code>admin_chem</code></p>
+      <p><a href="/">Przejdz do panelu bez logowania (tylko podglad)</a></p>
+    </section>
+  </div>
+</body>
+</html>

@@ -27,10 +27,22 @@
     </aside>
 
     <main class="workspace">
-      <header class="workspace-header card">
+      <header class="workspace-header card workspace-header-row">
         <div>
           <h1>Panel CRM</h1>
           <p class="muted">Zarzadzanie sprzedaza, relacjami i rozliczeniami.</p>
+        </div>
+        <div class="user-bar">
+          {% if user.is_authenticated %}
+            <span class="muted">{{ user.username }}</span>
+            <form method="post" action="{% url 'logout' %}">
+              {% csrf_token %}
+              <button class="btn btn-secondary" type="submit">Wyloguj</button>
+            </form>
+          {% else %}
+            <span class="muted">Tryb podgladu</span>
+            <a class="btn btn-primary" href="{% url 'login' %}">Zaloguj (demo)</a>
+          {% endif %}
         </div>
       </header>
 

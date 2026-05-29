@@ -8,6 +8,17 @@ CRM-Base to projekt systemu CRM dla firmy handlowo-dystrybucyjnej (scenariusz de
 
 Projekt został przygotowany pod przedmiot **Systemy Baz Danych**.
 
+### Prezentacja na nowym laptopie (po `git clone`)
+
+1. Zainstaluj **Python 3.13+** i **PostgreSQL 14+** (+ pgAdmin).
+2. Skopiuj `.env.example` → `.env` i ustaw hasło PostgreSQL.
+3. Uruchom skrypt setup:
+   - Windows: `.\scripts\setup_presentation.ps1`
+   - Linux: `./scripts/setup_presentation.sh`
+4. `python manage.py runserver` → http://127.0.0.1:8000/login/ (`manager_north` / `DemoPass123!`)
+
+Szczegóły: **[docs/QUICKSTART.md](docs/QUICKSTART.md)** | pgAdmin: **[docs/PGADMIN_PREZENTACJA.md](docs/PGADMIN_PREZENTACJA.md)**
+
 ---
 
 ## 1. Zakres funkcjonalny
@@ -154,6 +165,23 @@ Tworzy:
 
 Uwaga: `--reset` czyści dane transakcyjne i tworzy je od nowa.
 
+### Konta demo (logowanie w panelu)
+
+Hasło dla wszystkich użytkowników: **`DemoPass123!`**
+
+| Login | Rola |
+|-------|------|
+| `manager_north` | Sales Manager (zalecany do demo z edycją) |
+| `rep_north_1` | Sales Rep |
+| `admin_chem` | Admin (+ Django `/admin/`) |
+| `finance_1` | Finance |
+
+Weryfikacja gotowości do obrony:
+
+```bash
+python manage.py verify_presentation
+```
+
 ---
 
 ## 8. Testy i kontrola jakości
@@ -217,6 +245,9 @@ SQLite jest wspierany do szybkich testów UI, ale pełna warstwa SQL (procedury/
 
 ## 12. Dokumentacja
 
+- [Szybki start / prezentacja](docs/QUICKSTART.md)
+- [pgAdmin na obronie](docs/PGADMIN_PREZENTACJA.md)
+- [Zapytania SQL do demo](docs/demo_queries.sql)
 - [Model ERD](docs/ERD.md)
 - [Wydajność i retencja](docs/PERFORMANCE_AND_RETENTION.md)
 - [Scenariusz prezentacji](docs/PRESENTATION_SCENARIO.md)
